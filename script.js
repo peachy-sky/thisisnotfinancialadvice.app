@@ -50,7 +50,7 @@ if (faqCats.length) {
 // currently in view, instead of relying on hardcoded "active" classes
 // (which previously left two links bolded at once on multi-section pages).
 const sectionLinkMap = new Map();
-document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
+document.querySelectorAll('.nav-links a[href^="#"], .nav-mobile-panel a[href^="#"]').forEach(link => {
   const id = link.getAttribute('href').slice(1);
   const section = document.getElementById(id);
   if (!section) return;
@@ -85,6 +85,24 @@ if (sectionLinkMap.size) {
   sectionLinkMap.forEach((links) => {
     links.forEach(link => {
       link.addEventListener('click', () => setActiveNavLinks(links));
+    });
+  });
+}
+
+// Mobile nav — hamburger toggle for the collapsed nav-links
+const navWrap = document.getElementById('navWrap');
+const navToggle = document.getElementById('navToggle');
+
+if (navWrap && navToggle) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navWrap.classList.toggle('menu-open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  navWrap.querySelectorAll('.nav-mobile-panel a').forEach(link => {
+    link.addEventListener('click', () => {
+      navWrap.classList.remove('menu-open');
+      navToggle.setAttribute('aria-expanded', 'false');
     });
   });
 }

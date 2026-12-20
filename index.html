@@ -27,12 +27,15 @@
 <body>
 
   <!-- ── NAV ── -->
-  <div class="nav-wrap">
+  <div class="nav-wrap" id="navWrap">
     <a href="#hero" class="nav-badge" id="navBadge" aria-label="Home">
       <img src="./assets/newcoin-logo.png" alt="GTB logo">
     </a>
     <div class="coin-burst" id="coinBurst" aria-hidden="true"></div>
     <nav class="nav">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
       <ul class="nav-links">
         <li><a href="#hero">Home</a></li>
         <li><a href="#why-learn">Why Personal Finance?</a></li>
@@ -49,6 +52,18 @@
         <a href="#alert" class="btn-alert">Alert Me!</a>
       </div>
     </nav>
+    <div class="nav-mobile-panel" id="navMobilePanel">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#why-learn">Why Personal Finance?</a></li>
+        <li><a href="#learn">What You'll Learn</a></li>
+        <li><a href="#creator">Meet the Creator</a></li>
+        <li><a href="world.html#cafe">Meet the Café</a></li>
+        <li><a href="world.html#how-to-play">How to Play</a></li>
+        <li><a href="pricing.html#pricing">Pricing</a></li>
+        <li><a href="pricing.html#faq">FAQ</a></li>
+      </ul>
+    </div>
   </div>
 
   <!-- ── HOME / HERO ── -->

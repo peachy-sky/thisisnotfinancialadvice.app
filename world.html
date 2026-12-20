@@ -15,12 +15,15 @@
 <body>
 
   <!-- ── NAV ── -->
-  <div class="nav-wrap">
+  <div class="nav-wrap" id="navWrap">
     <a href="index.html#hero" class="nav-badge" id="navBadge" aria-label="Home">
       <img src="./assets/newcoin-logo.png" alt="GTB logo">
     </a>
     <div class="coin-burst" id="coinBurst" aria-hidden="true"></div>
     <nav class="nav">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
       <ul class="nav-links">
         <li><a href="index.html#hero">Home</a></li>
         <li><a href="index.html#why-learn">Why Personal Finance?</a></li>
@@ -37,6 +40,18 @@
         <a href="index.html#alert" class="btn-alert">Alert Me!</a>
       </div>
     </nav>
+    <div class="nav-mobile-panel" id="navMobilePanel">
+      <ul>
+        <li><a href="index.html#hero">Home</a></li>
+        <li><a href="index.html#why-learn">Why Personal Finance?</a></li>
+        <li><a href="index.html#learn">What You'll Learn</a></li>
+        <li><a href="index.html#creator">Meet the Creator</a></li>
+        <li><a href="#cafe">Meet the Café</a></li>
+        <li><a href="#how-to-play">How to Play</a></li>
+        <li><a href="pricing.html#pricing">Pricing</a></li>
+        <li><a href="pricing.html#faq">FAQ</a></li>
+      </ul>
+    </div>
   </div>
 
   <div class="page-banner">
