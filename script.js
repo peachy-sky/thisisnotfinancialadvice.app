@@ -105,6 +105,38 @@ if (sectionLinkMap.size) {
   });
 }
 
+// Collapsible "Coming Later" pricing cards on phones — tap the card to
+// expand/collapse its description instead of always showing it.
+const priceCollapsibles = document.querySelectorAll('.price-collapsible');
+if (priceCollapsibles.length && window.matchMedia('(max-width: 960px)').matches) {
+  priceCollapsibles.forEach(card => {
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-expanded', 'false');
+    const toggle = () => {
+      const isOpen = card.classList.toggle('open');
+      card.setAttribute('aria-expanded', String(isOpen));
+    };
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+}
+
+// "Read more" toggles for long passages on phones
+document.querySelectorAll('.read-more-toggle').forEach(btn => {
+  const target = document.getElementById(btn.dataset.target);
+  if (!target) return;
+  btn.addEventListener('click', () => {
+    const isOpen = target.classList.toggle('open');
+    btn.textContent = isOpen ? 'Read less' : 'Read more';
+  });
+});
+
 // Mobile nav — hamburger toggle for the collapsed nav-links
 const navWrap = document.getElementById('navWrap');
 const navToggle = document.getElementById('navToggle');
