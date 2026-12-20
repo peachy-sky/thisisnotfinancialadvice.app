@@ -1,4 +1,13 @@
 // Scroll reveal
+// On phones, fast scrolling could outrun the fade-in (elements stayed
+// faint/blank until threshold 0.12 was crossed). Below 960px, trigger as
+// soon as an element is about to enter the viewport instead of waiting
+// for 12% of it to already be visible.
+const isMobileViewport = window.matchMedia('(max-width: 960px)').matches;
+const revealObserverOptions = isMobileViewport
+  ? { threshold: 0, rootMargin: '0px 0px 15% 0px' }
+  : { threshold: 0.12 };
+
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -6,7 +15,7 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(e.target);
     }
   });
-}, { threshold: 0.12 });
+}, revealObserverOptions);
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
@@ -29,11 +38,15 @@ const faqCats = document.querySelectorAll('.faq-cat');
 const faqItems = document.querySelectorAll('.faq-item');
 
 function showFaqCategory(cat) {
+  // On phones, all the answers forced open at once made the page very
+  // long, so leave individual open/closed state to the visitor's own
+  // taps there instead of auto-opening every match.
+  const isMobile = window.matchMedia('(max-width: 960px)').matches;
   faqCats.forEach(btn => btn.classList.toggle('active', btn.dataset.cat === cat));
   faqItems.forEach(item => {
     const match = item.dataset.cat === cat;
     item.hidden = !match;
-    if (match) item.open = true;
+    if (match && !isMobile) item.open = true;
   });
 }
 
@@ -42,6 +55,9 @@ faqCats.forEach(btn => {
 });
 
 if (faqCats.length) {
+  if (window.matchMedia('(max-width: 960px)').matches) {
+    faqItems.forEach(item => { item.open = false; });
+  }
   const initialCat = document.querySelector('.faq-cat.active')?.dataset.cat || faqCats[0].dataset.cat;
   showFaqCategory(initialCat);
 }

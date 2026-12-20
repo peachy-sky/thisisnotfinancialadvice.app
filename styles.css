@@ -374,6 +374,7 @@ p  { max-width: 62ch; }
   .creator-photo-2 {
     position: static; width: 100%; max-width: 400px; height: auto;
     aspect-ratio: 16 / 10; margin: 16px auto 0;
+    transform: none;
   }
 }
 .creator-blob { position: absolute; bottom: -24px; right: -24px; width: 90px; height: 90px; border-radius: 50%; background: var(--peridot); opacity: 0.22; z-index: -1; }
@@ -508,6 +509,8 @@ footer { background: var(--dark-choc); padding: 72px 7% 0; }
   .nav-links { display: none; }
   .nav-toggle { display: flex; }
   .nav-wrap.menu-open .nav-mobile-panel { display: block; }
+  .reveal { transition: opacity 0.35s ease, transform 0.35s ease; }
+  .reveal-d1, .reveal-d2, .reveal-d3, .reveal-d4 { transition-delay: 0s; }
   .creator-grid { grid-template-columns: 1fr; }
   .creator-photo, .creator-photo-2 { max-width: 300px; }
   .creator-blob { display: none; }
